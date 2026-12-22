@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/*
+ * PIK CITY QUEST DESIGN TOKENS (single source of truth).
+ * Brand colours and typeface are from the PTB brand guideline supplied for the app.
+ * Neutrals (surface, ink, line, danger) are working values, not brand colours.
+ * Components reference only these semantic names.
+ */
+@theme {
+  /* Lighter type weights: bold -> semibold, extrabold -> semibold, semibold -> medium */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 700;
+  /* Brand */
+  --color-primary: #0996b4;        /* Deep Teal: primary buttons, nav active, headings */
+  --color-primary-hover: #077f9a;
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #10c8d2;      /* Turquoise: interactive elements */
+  --color-aqua: #6ee3ea;           /* Light Aqua: accents, progress, secondary buttons */
+  --color-sand: #ffe8a3;           /* Soft Sand: warm cards and decoration */
+  --color-lemon: #fff56e;          /* Light Yellow: badges, highlights */
+  --color-gold: #ffc72c;           /* Golden Yellow: XP, rewards, achievements */
+  --color-accent: #ffc72c;
+  /* Neutrals */
+  --color-surface: #eafcff;
+  --color-surface-raised: #ffffff;
+  --color-ink: #0f2e38;
+  --color-ink-muted: #4a5f66;
+  --color-line: #c4eaf0;
+  --color-danger: #b91c1c;
+  --color-danger-surface: #fef2f2;
+  /* Typography: Roboto, loaded once globally (bundled, no external request) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "San Francisco", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; border-radius: 0.5rem; }
+
+@keyframes pik-enter { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pik-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pik-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pik-spin { to { transform: rotate(360deg); } }
+
+/* Motion only when the user has not asked to reduce it. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-enter { animation: pik-enter 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .anim-float { animation: pik-float 4s ease-in-out 700ms infinite; }
+  .anim-rise { animation: pik-rise 500ms ease-out both; }
+  .anim-rise-1 { animation-delay: 150ms; }
+  .anim-rise-2 { animation-delay: 250ms; }
+  .anim-rise-3 { animation-delay: 350ms; }
+  .anim-rise-4 { animation-delay: 450ms; }
+}
+.spinner { animation: pik-spin 800ms linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+@keyframes pik-step-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes pik-step-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .step-next { animation: pik-step-next 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .step-prev { animation: pik-step-prev 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+
+@keyframes pik-pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes pik-toast { 0% { opacity: 0; transform: translate(-50%, -14px) scale(0.9); } 12%, 80% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -8px) scale(0.98); } }
+@keyframes pik-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .anim-pop { animation: pik-pop 320ms ease-out; }
+  .anim-toast { animation: pik-toast 2600ms ease-out both; }
+  .anim-dot { animation: pik-dot 1s infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .anim-toast { animation: none; } }
+
+/* ===== Game-style motion (Duolingo / Pokémon GO feel). All of it is off for prefers-reduced-motion. ===== */
+@keyframes pik-page { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes pik-card { 0% { opacity: 0; transform: translateX(26px) scale(0.9); } 70% { transform: translateX(-3px) scale(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes pik-bounce { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(-9px) scale(1.18); } 55% { transform: translateY(0) scale(0.94); } 78% { transform: translateY(-3px) scale(1.1); } 100% { transform: translateY(0) scale(1.1); } }
+@keyframes pik-wiggle { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-12deg) scale(1.1); } 93% { transform: rotate(10deg) scale(1.1); } 96% { transform: rotate(-6deg); } }
+@keyframes pik-ring { 0% { transform: scale(0.6); opacity: 0.75; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes pik-pin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pik-shine { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(260%); } }
+@keyframes pik-confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.4); } 15% { opacity: 1; transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.6)) rotate(calc(var(--r) * 0.4)) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 140px)) rotate(var(--r)) scale(0.8); } }
+@keyframes pik-star { 0% { transform: scale(0) rotate(-200deg); } 60% { transform: scale(1.45) rotate(15deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes pik-xp-float { 0% { transform: translateY(8px) scale(0.6); opacity: 0; } 25% { opacity: 1; transform: translateY(-6px) scale(1.2); } 100% { transform: translateY(-34px) scale(1); opacity: 0; } }
+@keyframes pik-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(252, 189, 30, 0.55); } 50% { box-shadow: 0 0 0 9px rgba(252, 189, 30, 0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: pik-page 420ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+  /* Home / page sections spring in one after another. */
+  .page-enter section { animation: pik-page 520ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+  .page-enter section:nth-of-type(1) { animation-delay: 40ms; }
+  .page-enter section:nth-of-type(2) { animation-delay: 120ms; }
+  .page-enter section:nth-of-type(3) { animation-delay: 200ms; }
+  .page-enter section:nth-of-type(4) { animation-delay: 280ms; }
+  .page-enter section:nth-of-type(5) { animation-delay: 360ms; }
+  .page-enter section:nth-of-type(n + 6) { animation-delay: 440ms; }
+  /* Cards in rails and lists pop in with a little overshoot. */
+  .stagger > * { animation: pik-card 520ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+  .stagger > *:nth-child(1) { animation-delay: 150ms; }
+  .stagger > *:nth-child(2) { animation-delay: 230ms; }
+  .stagger > *:nth-child(3) { animation-delay: 310ms; }
+  .stagger > *:nth-child(4) { animation-delay: 390ms; }
+  .stagger > *:nth-child(5) { animation-delay: 470ms; }
+  .stagger > *:nth-child(n + 6) { animation-delay: 540ms; }
+  .anim-bounce { animation: pik-bounce 600ms ease-out both; }
+  .anim-wiggle { animation: pik-wiggle 6s ease-in-out 2s infinite; transform-origin: 50% 80%; }
+  .anim-ring::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: rgba(4, 115, 141, 0.45); animation: pik-ring 2s ease-out infinite; pointer-events: none; }
+  .anim-ring-on::before { background: rgba(252, 189, 30, 0.7); animation-duration: 1.2s; }
+  .anim-pin { animation: pik-pin 2.4s ease-in-out infinite; }
+  .anim-shine { position: relative; overflow: hidden; }
+  .anim-shine::after { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: pik-shine 2.8s ease-in-out 1.2s infinite; }
+  .anim-star { animation: pik-star 600ms cubic-bezier(0.2, 0.9, 0.25, 1.4) both; }
+  .anim-xp { animation: pik-xp-float 1.8s ease-out both; }
+  .anim-glow { animation: pik-glow 1.8s ease-out infinite; }
+  .confetti { position: absolute; left: 50%; top: 50%; width: 8px; height: 12px; border-radius: 2px; animation: pik-confetti 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+}
+.confetti-layer { pointer-events: none; position: absolute; inset: 0; z-index: 60; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .confetti-layer { display: none; } }
+
+/* Tactile press: everything tappable squishes; chunky buttons (.btn3d) sink instead. */
+a, button { transition: scale 140ms cubic-bezier(0.3, 1.6, 0.5, 1), translate 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  a:active:not(.btn3d), button:active:not(:disabled):not(.btn3d) { scale: 0.95; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a[class*="shadow"]:not(.btn3d):hover { translate: 0 -3px; }
+}
+.btn3d { box-shadow: 0 5px 0 0 var(--btn3d, #035a70); }
+.btn3d:active:not(:disabled) { translate: 0 4px; box-shadow: 0 1px 0 0 var(--btn3d, #035a70); }
+.btn3d-light { --btn3d: #a9d7de; }
+.btn3d:disabled { box-shadow: none; }
+
+/* ===== Bright gradient surfaces. Tailwind utilities are overridden here so every card, button and page gets depth without per-component edits. ===== */
+body { font-family: var(--font-sans); letter-spacing: -0.01em; }
+.bg-surface { background-image: linear-gradient(165deg, #dcf8ff 0%, #f1fdff 45%, #fff8d6 100%); background-color: #eafcff; }
+.bg-white { background-image: linear-gradient(145deg, #ffffff 0%, #effcff 100%); background-color: #fff; }
+.bg-primary { background-image: linear-gradient(135deg, #22c0dc 0%, #0996b4 55%, #0a7fa8 100%); }
+.bg-secondary { background-image: linear-gradient(135deg, #4ee8ee 0%, #10c8d2 100%); }
+.bg-gold { background-image: linear-gradient(135deg, #ffe066 0%, #ffc72c 60%, #ffb300 100%); }
+.bg-sand { background-image: linear-gradient(135deg, #fff3c4 0%, #ffe08a 100%); }
+.bg-aqua\/15, .bg-aqua\/20, .bg-aqua\/25 { background-image: linear-gradient(135deg, rgba(110,227,234,.38), rgba(255,245,110,.22)); }
+.bg-sand\/50, .bg-sand\/60 { background-image: linear-gradient(135deg, rgba(255,243,196,.9), rgba(110,227,234,.28)); }
+.bg-slate-100, .bg-slate-200 { background-image: linear-gradient(135deg, #e3f7fb, #f6fdff); }
+.btn3d { --btn3d: #066f88; }
+.btn3d-light { --btn3d: #9fe0ea; }
+header.bg-white { background-image: linear-gradient(90deg, #ffffff 0%, #e6fbff 60%, #fff7cf 100%); }
+@keyframes pik-dash { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: no-preference) { .route-dash { animation: pik-dash 1.6s linear infinite; } }
+
+strong, b { font-weight: 600; }
+
+/* Mission play (demo): scanner line */
+@keyframes scan-move { 0% { top: 6%; } 50% { top: 90%; } 100% { top: 6%; } }
+.scan-line { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: #4CC3CA; box-shadow: 0 0 12px 3px rgba(76,195,202,.8); animation: scan-move 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scan-line { animation: none; top: 50%; } }
